@@ -146,6 +146,11 @@ export f_charge = slice(reduce_into(k, net * (10000 + tax), 7, add), 0, 6);
 export f_disc = slice(reduce_into(k, disc, 7, add), 0, 6);
 ";
 
+/// SPIKE for #63: the scratch fused kernel, one export holding the 36 values.
+const FUSED: &str = "\
+export flat = shipment_rollup(day, grp, units, cents, disc, tax, 270, 6);
+";
+
 /// A prepared plan with its inputs bound.
 struct Plan {
     interp: Interpreter,
@@ -197,6 +202,9 @@ impl Plan {
             .prepared
             .execute(&self.interp, &self.inputs, &mut sink())
             .unwrap();
+        if let [(_, Value::Array(a))] = &fields[..] {
+            return a.as_slice::<i64>().to_vec();
+        }
         let mut out = vec![0i64; OUT];
         for (f, (_, v)) in fields.iter().enumerate() {
             let Value::Array(a) = v else {
@@ -242,10 +250,12 @@ fn bench_rows(rows: i64, reps: usize, blocks: usize, isa: Isa) {
     let selected: i64 = (0..GROUPS).map(|g| want[g * FIELDS]).sum();
     let compact = Plan::new(isa, COMPACT, &c);
     let discard = Plan::new(isa, DISCARD, &c);
+    let fused = Plan::new(isa, FUSED, &c);
     let variants: Vec<(&str, Box<dyn Fn() -> Vec<i64> + '_>)> = vec![
         ("scalar-soa", Box::new(|| scalar_soa(&c))),
         ("compact", Box::new(|| compact.run())),
         ("discard", Box::new(|| discard.run())),
+        ("fused", Box::new(|| fused.run())),
     ];
     for (name, f) in &variants {
         assert_eq!(

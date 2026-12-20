@@ -73,6 +73,8 @@ pub enum Op {
     /// The fold of the values per key in `0..n`, an empty bucket holding the identity of the
     /// fold. The operands are the keys, the values, and the `i64` scalar `n`.
     ReduceInto(ReduceOp),
+    /// SPIKE for issue #63: the fused shipment rollup, see `kernels::scalar::spike`.
+    ShipmentRollup,
     RandI64,
     RandF64,
     /// Load a file as an array of the given element type.

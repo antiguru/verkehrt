@@ -8,3 +8,5 @@ pub mod index;
 pub mod reduce;
 pub mod scan;
 pub mod select;
+/// SPIKE for issue #63, not for merging.
+pub mod spike;

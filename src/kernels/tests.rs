@@ -473,6 +473,7 @@ fn kernel_names_are_unique_valid_identifiers() {
                 | Op::Slice
                 | Op::Histogram
                 | Op::ArgSort
+                | Op::ShipmentRollup
                 | Op::GroupId
                 | Op::ReduceInto(_)
                 | Op::RandI64

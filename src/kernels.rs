@@ -476,6 +476,7 @@ impl Registry {
         scalar::scan::register(&mut reg);
         scalar::index::register(&mut reg);
         scalar::group::register(&mut reg);
+        scalar::spike::register(&mut reg);
         scalar::construct::register(&mut reg);
         scalar::fused::register(&mut reg);
         reg

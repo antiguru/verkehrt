@@ -165,6 +165,7 @@ fn builtin(name: &str) -> Option<Builtin> {
         "histogram" => (Op::Histogram, 2),
         "div_const" => (Op::DivConst, 2),
         "argsort" => (Op::ArgSort, 1),
+        "shipment_rollup" => (Op::ShipmentRollup, 8),
         "rand_i64" => (Op::RandI64, 2),
         "rand_f64" => (Op::RandF64, 2),
         "length" => (Op::Length, 1),
