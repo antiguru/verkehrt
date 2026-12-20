@@ -1,0 +1,133 @@
+# load start: 3.98 3.54 2.95
+# env: VERKEHRT_SHIPMENT_BLOCKS=1 VERKEHRT_SHIPMENT_TRACE=1
+plan 7: (le_i64 day 270)
+plan 8: (compress_i64 grp m)
+plan 9: (compress_i64 cents m)
+plan 10: (compress_i64 disc m)
+plan 11: (mul_i64 c (sub_i64 10000 d))
+plan 12: (histogram g 6)
+plan 13: (reduce_into_add_i64 g (compress_i64 units m) 6)
+plan 14: (reduce_into_add_i64 g c 6)
+plan 15: (reduce_into_add_i64 g net 6)
+plan 16: (reduce_into_add_i64 g (mul_i64 net (add_i64 10000 (compress_i64 tax m))) 6)
+plan 17: (reduce_into_add_i64 g d 6)
+trace le_i64 isa=x86-64-v4 backend=auto n=150000 read=1200000 write=150000 time=100.2 gbps=13.48
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=150000 read=1350000 write=887680 time=82.1 gbps=27.25
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=150000 read=1350000 write=887680 time=143.7 gbps=15.57
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=150000 read=1350000 write=887680 time=266.2 gbps=8.41
+trace sub_i64 isa=x86-64-v4 backend=auto n=110960 read=887680 write=887680 time=32.5 gbps=54.68
+trace mul_i64 isa=x86-64-v4 backend=auto n=110960 read=1775360 write=887680 time=225.0 gbps=11.83
+trace histogram isa=x86-64-v4 backend=auto n=110960 read=887680 write=48 time=84.3 gbps=10.53
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=150000 read=1350000 write=887680 time=258.9 gbps=8.64
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=110960 read=1775360 write=48 time=103.1 gbps=17.23
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=110960 read=1775360 write=48 time=91.7 gbps=19.36
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=110960 read=1775360 write=48 time=89.2 gbps=19.91
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=150000 read=1350000 write=887680 time=72.8 gbps=30.75
+trace add_i64 isa=x86-64-v4 backend=auto n=110960 read=887680 write=887680 time=23.0 gbps=77.09
+trace mul_i64 isa=x86-64-v4 backend=auto n=110960 read=1775360 write=887680 time=210.2 gbps=12.67
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=110960 read=1775360 write=48 time=93.9 gbps=18.91
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=110960 read=1775360 write=48 time=103.7 gbps=17.12
+plan 7: (select_i64 (le_i64 (same_len_i64 day (length_i64 grp)) 270) (same_len_i64 grp (length_i64 day)) 6)
+plan 8: (mul_i64 cents (sub_i64 10000 disc))
+plan 9: (slice_i64 (histogram k 7) 0 6)
+plan 10: (slice_i64 (reduce_into_add_i64 k units 7) 0 6)
+plan 11: (slice_i64 (reduce_into_add_i64 k cents 7) 0 6)
+plan 12: (slice_i64 (reduce_into_add_i64 k net 7) 0 6)
+plan 13: (slice_i64 (reduce_into_add_i64 k (mul_i64 net (add_i64 10000 tax)) 7) 0 6)
+plan 14: (slice_i64 (reduce_into_add_i64 k disc 7) 0 6)
+trace length_i64 isa=scalar n=150000 read=1200000 write=0 time=2.8 gbps=434.78
+trace same_len_i64 isa=scalar n=150000 read=1200000 write=1200000 time=0.8 gbps=3000.00
+trace le_i64 isa=x86-64-v4 backend=auto n=150000 read=1200000 write=150000 time=105.3 gbps=12.82
+trace length_i64 isa=scalar n=150000 read=1200000 write=0 time=0.1 gbps=8571.43
+trace same_len_i64 isa=scalar n=150000 read=1200000 write=1200000 time=0.2 gbps=12000.00
+trace select_i64 isa=x86-64-v4 backend=auto n=150000 read=1350000 write=1200000 time=119.4 gbps=21.36
+trace sub_i64 isa=x86-64-v4 backend=auto n=150000 read=1200000 write=1200000 time=52.4 gbps=45.81
+trace mul_i64 isa=x86-64-v4 backend=auto n=150000 read=2400000 write=1200000 time=367.7 gbps=9.79
+trace histogram isa=x86-64-v4 backend=auto n=150000 read=1200000 write=56 time=117.5 gbps=10.21
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.8 gbps=0.13
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=150000 read=2400000 write=56 time=141.9 gbps=16.91
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.2 gbps=0.65
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=150000 read=2400000 write=56 time=145.6 gbps=16.48
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.1 gbps=1.04
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=150000 read=2400000 write=56 time=139.9 gbps=17.15
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.1 gbps=1.49
+trace add_i64 isa=x86-64-v4 backend=auto n=150000 read=1200000 write=1200000 time=48.9 gbps=49.11
+trace mul_i64 isa=x86-64-v4 backend=auto n=150000 read=2400000 write=1200000 time=314.0 gbps=11.47
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=150000 read=2400000 write=56 time=142.4 gbps=16.85
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.3 gbps=0.34
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=150000 read=2400000 write=56 time=142.2 gbps=16.87
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.1 gbps=1.30
+plan 7: (shipment_rollup day grp units cents disc tax 270 6)
+trace shipment_rollup isa=x86-64-v4 backend=auto n=150000 read=7200000 write=288 time=281.1 gbps=25.61
+shipment rows=150000 selected=110960 isa=X86_64V4 blocks=1 reps=22
+  scalar-soa   median=    0.222 ms  vs scalar-soa median=1.00x range=1.00..1.00x
+  compact      median=    1.577 ms  vs scalar-soa median=7.10x range=7.10..7.10x
+  discard      median=    1.575 ms  vs scalar-soa median=7.09x range=7.09..7.09x
+  fused        median=    0.245 ms  vs scalar-soa median=1.10x range=1.10..1.10x
+  discard/compact median=0.998x range=0.998..0.998x
+plan 7: (le_i64 day 270)
+plan 8: (compress_i64 grp m)
+plan 9: (compress_i64 cents m)
+plan 10: (compress_i64 disc m)
+plan 11: (mul_i64 c (sub_i64 10000 d))
+plan 12: (histogram g 6)
+plan 13: (reduce_into_add_i64 g (compress_i64 units m) 6)
+plan 14: (reduce_into_add_i64 g c 6)
+plan 15: (reduce_into_add_i64 g net 6)
+plan 16: (reduce_into_add_i64 g (mul_i64 net (add_i64 10000 (compress_i64 tax m))) 6)
+plan 17: (reduce_into_add_i64 g d 6)
+trace le_i64 isa=x86-64-v4 backend=auto n=1000000 read=8000000 write=1000000 time=353.1 gbps=25.49
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=1000000 read=9000000 write=5917832 time=533.8 gbps=27.95
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=1000000 read=9000000 write=5917832 time=1712.4 gbps=8.71
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=1000000 read=9000000 write=5917832 time=908.3 gbps=16.42
+trace sub_i64 isa=x86-64-v4 backend=auto n=739729 read=5917832 write=5917832 time=155.7 gbps=76.03
+trace mul_i64 isa=x86-64-v4 backend=auto n=739729 read=11835664 write=5917832 time=766.4 gbps=23.16
+trace histogram isa=x86-64-v4 backend=auto n=739729 read=5917832 write=48 time=595.0 gbps=9.95
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=1000000 read=9000000 write=5917832 time=941.0 gbps=15.85
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=739729 read=11835664 write=48 time=675.0 gbps=17.54
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=739729 read=11835664 write=48 time=713.3 gbps=16.59
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=739729 read=11835664 write=48 time=591.3 gbps=20.02
+trace compress_i64 isa=x86-64-v4 backend=intrinsics n=1000000 read=9000000 write=5917832 time=443.1 gbps=33.67
+trace add_i64 isa=x86-64-v4 backend=auto n=739729 read=5917832 write=5917832 time=153.0 gbps=77.34
+trace mul_i64 isa=x86-64-v4 backend=auto n=739729 read=11835664 write=5917832 time=1112.3 gbps=15.96
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=739729 read=11835664 write=48 time=643.5 gbps=18.39
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=739729 read=11835664 write=48 time=596.0 gbps=19.86
+plan 7: (select_i64 (le_i64 (same_len_i64 day (length_i64 grp)) 270) (same_len_i64 grp (length_i64 day)) 6)
+plan 8: (mul_i64 cents (sub_i64 10000 disc))
+plan 9: (slice_i64 (histogram k 7) 0 6)
+plan 10: (slice_i64 (reduce_into_add_i64 k units 7) 0 6)
+plan 11: (slice_i64 (reduce_into_add_i64 k cents 7) 0 6)
+plan 12: (slice_i64 (reduce_into_add_i64 k net 7) 0 6)
+plan 13: (slice_i64 (reduce_into_add_i64 k (mul_i64 net (add_i64 10000 tax)) 7) 0 6)
+plan 14: (slice_i64 (reduce_into_add_i64 k disc 7) 0 6)
+trace length_i64 isa=scalar n=1000000 read=8000000 write=0 time=2.5 gbps=3174.60
+trace same_len_i64 isa=scalar n=1000000 read=8000000 write=8000000 time=1.0 gbps=16494.85
+trace le_i64 isa=x86-64-v4 backend=auto n=1000000 read=8000000 write=1000000 time=363.8 gbps=24.74
+trace length_i64 isa=scalar n=1000000 read=8000000 write=0 time=0.6 gbps=13333.33
+trace same_len_i64 isa=scalar n=1000000 read=8000000 write=8000000 time=1.0 gbps=16666.67
+trace select_i64 isa=x86-64-v4 backend=auto n=1000000 read=9000000 write=8000000 time=1142.8 gbps=14.88
+trace sub_i64 isa=x86-64-v4 backend=auto n=1000000 read=8000000 write=8000000 time=312.5 gbps=51.20
+trace mul_i64 isa=x86-64-v4 backend=auto n=1000000 read=16000000 write=8000000 time=957.8 gbps=25.06
+trace histogram isa=x86-64-v4 backend=auto n=1000000 read=8000000 write=56 time=788.8 gbps=10.14
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.8 gbps=0.13
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=1000000 read=16000000 write=56 time=966.3 gbps=16.56
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.4 gbps=0.23
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=1000000 read=16000000 write=56 time=948.7 gbps=16.86
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.4 gbps=0.25
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=1000000 read=16000000 write=56 time=928.6 gbps=17.23
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.3 gbps=0.33
+trace add_i64 isa=x86-64-v4 backend=auto n=1000000 read=8000000 write=8000000 time=297.7 gbps=53.75
+trace mul_i64 isa=x86-64-v4 backend=auto n=1000000 read=16000000 write=8000000 time=967.4 gbps=24.81
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=1000000 read=16000000 write=56 time=974.0 gbps=16.43
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.4 gbps=0.27
+trace reduce_into_add_i64 isa=x86-64-v4 backend=auto n=1000000 read=16000000 write=56 time=958.0 gbps=16.70
+trace slice_i64 isa=scalar n=7 read=56 write=48 time=0.3 gbps=0.40
+plan 7: (shipment_rollup day grp units cents disc tax 270 6)
+trace shipment_rollup isa=x86-64-v4 backend=auto n=1000000 read=48000000 write=288 time=1812.4 gbps=26.48
+shipment rows=1000000 selected=739729 isa=X86_64V4 blocks=1 reps=8
+  scalar-soa   median=    1.581 ms  vs scalar-soa median=1.00x range=1.00..1.00x
+  compact      median=    9.324 ms  vs scalar-soa median=5.90x range=5.90..5.90x
+  discard      median=    9.216 ms  vs scalar-soa median=5.83x range=5.83..5.83x
+  fused        median=    1.744 ms  vs scalar-soa median=1.10x range=1.10..1.10x
+  discard/compact median=0.988x range=0.988..0.988x
+# load end: 6.10 4.48 3.37

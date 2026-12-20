@@ -1,0 +1,15 @@
+# load start: 5.93 4.47 3.38
+# env: VERKEHRT_SHIPMENT_ISA=x86-64-v3
+shipment rows=150000 selected=110960 isa=X86_64V3 blocks=11 reps=22
+  scalar-soa   median=    0.220 ms  vs scalar-soa median=1.00x range=1.00..1.00x
+  compact      median=    1.977 ms  vs scalar-soa median=8.97x range=8.58..9.50x
+  discard      median=    1.653 ms  vs scalar-soa median=7.49x range=7.09..7.62x
+  fused        median=    0.236 ms  vs scalar-soa median=1.07x range=1.05..1.08x
+  discard/compact median=0.835x range=0.791..0.856x
+shipment rows=1000000 selected=739729 isa=X86_64V3 blocks=11 reps=8
+  scalar-soa   median=    2.151 ms  vs scalar-soa median=1.00x range=1.00..1.00x
+  compact      median=   10.726 ms  vs scalar-soa median=5.00x range=4.80..5.06x
+  discard      median=    9.832 ms  vs scalar-soa median=4.59x range=4.45..4.65x
+  fused        median=    1.722 ms  vs scalar-soa median=0.80x range=0.75..0.83x
+  discard/compact median=0.920x range=0.903..0.952x
+# load end: 5.70 4.45 3.37
