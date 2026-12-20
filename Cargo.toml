@@ -105,6 +105,10 @@ harness = false
 name = "acceptance"
 harness = false
 
+[[bench]]
+name = "shipment"
+harness = false
+
 # egglog plans every program at run time, which dominates the debug test time.
 [profile.dev.package.egglog]
 opt-level = 3
